@@ -213,6 +213,85 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
 .jamoa .afzallik { text-align: center; }
 .avatar { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 16px; font-size: 11px; }
 
+[hidden] { display: none !important; }
+
+/* ---------- Boshqaruv paneli ---------- */
+.admin-asbob { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 32px; }
+.admin-asbob label.tugma { cursor: pointer; }
+.admin-holat { font-size: 14px; font-weight: 600; color: var(--asosiy); }
+.admin-holat.xato { color: #B23B3B; }
+
+.admin-tarmoq { display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; }
+
+.admin-forma {
+  display: grid; gap: 14px; padding: 24px; background: var(--oq);
+  border: 1px solid var(--chegara); border-radius: var(--radius);
+  position: sticky; top: 96px;
+}
+.admin-forma h2 { font-size: 22px; }
+.admin-forma label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.admin-forma input, .admin-forma select, .admin-forma textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--chegara); border-radius: 8px;
+  font: 15px 'Inter', sans-serif; color: var(--matn); background: var(--oq);
+}
+.admin-forma input:focus, .admin-forma select:focus, .admin-forma textarea:focus {
+  outline: none; border-color: var(--asosiy);
+}
+.admin-forma input[type="file"] { padding: 9px 10px; font-size: 14px; }
+
+.admin-qator { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-rasm-old {
+  width: 132px; aspect-ratio: 3/4; border-radius: 10px;
+  border: 1px dashed var(--chegara); font-size: 11px;
+}
+.admin-rasm-old.bor { border-style: solid; }
+.admin-tugmalar { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin-eslatma { font-size: 13px; color: var(--kulrang); }
+
+.admin-royxat-bosh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.admin-royxat { display: grid; gap: 10px; }
+.admin-qator-kitob {
+  display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+  background: var(--oq); border: 1px solid var(--chegara); border-radius: 10px;
+}
+.admin-qator-kitob.tanlangan { border-color: var(--asosiy); box-shadow: 0 0 0 1px var(--asosiy); }
+.admin-rasm-kichik { width: 48px; height: 64px; flex: none; border-radius: 6px; font-size: 0; }
+.admin-rasm-kichik b { display: none; }
+.admin-info { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.admin-info b { font-size: 15px; }
+.admin-info span { font-size: 13px; }
+.admin-amallar { display: flex; gap: 8px; flex: none; }
+.tugma-xavf { color: #B23B3B; border-color: #E3C4C4; }
+.tugma-xavf:hover { background: #FBEDED; }
+
+.admin-gh details {
+  padding: 24px; background: var(--oq);
+  border: 1px solid var(--chegara); border-radius: var(--radius);
+}
+.admin-gh summary { cursor: pointer; font-size: 22px; font-weight: 700; }
+.admin-gh-forma { display: grid; gap: 14px; max-width: 640px; margin-top: 18px; }
+.admin-gh-forma label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.admin-gh-forma input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--chegara); border-radius: 8px;
+  font: 15px 'Inter', sans-serif; color: var(--matn);
+}
+.admin-gh-forma input:disabled { background: var(--och); color: var(--kulrang); }
+.admin-gh-forma code { background: var(--och); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+.admin-jurnal {
+  padding: 14px 16px; border-radius: 8px; background: var(--toq); color: #DDE6DF;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto;
+}
+.admin-jurnal .xato { color: #F0A6A6; }
+
+@media (max-width: 900px) {
+  .admin-tarmoq { grid-template-columns: 1fr; }
+  .admin-forma { position: static; }
+  .admin-qator { grid-template-columns: 1fr; }
+  .admin-qator-kitob { flex-wrap: wrap; }
+  .admin-amallar { width: 100%; justify-content: flex-end; }
+}
+
 .sahifa{display:none}.sahifa.korin{display:block}
 </style>
 </head>
@@ -253,40 +332,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
       <h2>Yangi kitoblar</h2>
       <p class="izoh">Shu hafta do‘konimizga kelganlar.</p>
     </div>
-    <div class="kitoblar">
-      <article class="kitob">
-        <div class="rasm-joy" data-rasm="kitoblar/otkan-kunlar"><b>Rasm</b>rasmlar/kitoblar/otkan-kunlar.jpg</div>
-        <div class="kitob-ichi">
-          <h3>O‘tkan kunlar</h3>
-          <div class="muallif">Abdulla Qodiriy</div>
-          <div class="kitob-past"><span class="narx">65 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="O‘tkan kunlar">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob">
-        <div class="rasm-joy" data-rasm="kitoblar/kecha-va-kunduz"><b>Rasm</b>rasmlar/kitoblar/kecha-va-kunduz.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Kecha va kunduz</h3>
-          <div class="muallif">Cho‘lpon</div>
-          <div class="kitob-past"><span class="narx">55 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Kecha va kunduz">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob">
-        <div class="rasm-joy" data-rasm="kitoblar/shum-bola"><b>Rasm</b>rasmlar/kitoblar/shum-bola.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Shum bola</h3>
-          <div class="muallif">G‘afur G‘ulom</div>
-          <div class="kitob-past"><span class="narx">45 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Shum bola">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob">
-        <div class="rasm-joy" data-rasm="kitoblar/sariq-devni-minib"><b>Rasm</b>rasmlar/kitoblar/sariq-devni-minib.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Sariq devni minib</h3>
-          <div class="muallif">Xudoyberdi To‘xtaboyev</div>
-          <div class="kitob-past"><span class="narx">50 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Sariq devni minib">Savatga</button></div>
-        </div>
-      </article>
-    </div>
+    <div class="kitoblar" id="yangi-kitoblar"></div>
   </div>
 </section>
 
@@ -341,106 +387,10 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
       <button class="chip faol" data-janr="hammasi">Hammasi</button>
       <button class="chip" data-janr="badiiy">Badiiy</button>
       <button class="chip" data-janr="bolalar">Bolalar</button>
+      <button class="chip" data-janr="biznes">Biznes</button>
       <button class="chip" data-janr="ilmiy">Ilmiy</button>
     </div>
-    <div class="kitoblar">
-      <article class="kitob" data-janr="badiiy">
-        <div class="rasm-joy" data-rasm="kitoblar/otkan-kunlar"><b>Rasm</b>rasmlar/kitoblar/otkan-kunlar.jpg</div>
-        <div class="kitob-ichi">
-          <h3>O‘tkan kunlar</h3>
-          <div class="muallif">Abdulla Qodiriy</div>
-          <div class="kitob-past"><span class="narx">65 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="O‘tkan kunlar">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="badiiy">
-        <div class="rasm-joy" data-rasm="kitoblar/kecha-va-kunduz"><b>Rasm</b>rasmlar/kitoblar/kecha-va-kunduz.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Kecha va kunduz</h3>
-          <div class="muallif">Cho‘lpon</div>
-          <div class="kitob-past"><span class="narx">55 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Kecha va kunduz">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="bolalar">
-        <div class="rasm-joy" data-rasm="kitoblar/shum-bola"><b>Rasm</b>rasmlar/kitoblar/shum-bola.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Shum bola</h3>
-          <div class="muallif">G‘afur G‘ulom</div>
-          <div class="kitob-past"><span class="narx">45 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Shum bola">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="bolalar">
-        <div class="rasm-joy" data-rasm="kitoblar/sariq-devni-minib"><b>Rasm</b>rasmlar/kitoblar/sariq-devni-minib.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Sariq devni minib</h3>
-          <div class="muallif">Xudoyberdi To‘xtaboyev</div>
-          <div class="kitob-past"><span class="narx">50 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Sariq devni minib">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="badiiy">
-        <div class="rasm-joy" data-rasm="kitoblar/mehrobdan-chayon"><b>Rasm</b>rasmlar/kitoblar/mehrobdan-chayon.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Mehrobdan chayon</h3>
-          <div class="muallif">Abdulla Qodiriy</div>
-          <div class="kitob-past"><span class="narx">60 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Mehrobdan chayon">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="badiiy">
-        <div class="rasm-joy" data-rasm="kitoblar/ufq"><b>Rasm</b>rasmlar/kitoblar/ufq.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Ufq</h3>
-          <div class="muallif">Said Ahmad</div>
-          <div class="kitob-past"><span class="narx">58 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Ufq">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="badiiy">
-        <div class="rasm-joy" data-rasm="kitoblar/dunyoning-ishlari"><b>Rasm</b>rasmlar/kitoblar/dunyoning-ishlari.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Dunyoning ishlari</h3>
-          <div class="muallif">O‘tkir Hoshimov</div>
-          <div class="kitob-past"><span class="narx">42 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Dunyoning ishlari">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="bolalar">
-        <div class="rasm-joy" data-rasm="kitoblar/bolalik"><b>Rasm</b>rasmlar/kitoblar/bolalik.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Bolalik</h3>
-          <div class="muallif">Oybek</div>
-          <div class="kitob-past"><span class="narx">40 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Bolalik">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="badiiy">
-        <div class="rasm-joy" data-rasm="kitoblar/alkimyogar"><b>Rasm</b>rasmlar/kitoblar/alkimyogar.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Alkimyogar</h3>
-          <div class="muallif">Paulo Koelo</div>
-          <div class="kitob-past"><span class="narx">52 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Alkimyogar">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="ilmiy">
-        <div class="rasm-joy" data-rasm="kitoblar/sapiens"><b>Rasm</b>rasmlar/kitoblar/sapiens.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Sapiens</h3>
-          <div class="muallif">Yuval Noy Harari</div>
-          <div class="kitob-past"><span class="narx">89 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Sapiens">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="ilmiy">
-        <div class="rasm-joy" data-rasm="kitoblar/atom-odatlar"><b>Rasm</b>rasmlar/kitoblar/atom-odatlar.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Atom odatlar</h3>
-          <div class="muallif">Jeyms Klir</div>
-          <div class="kitob-past"><span class="narx">75 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Atom odatlar">Savatga</button></div>
-        </div>
-      </article>
-      <article class="kitob" data-janr="ilmiy">
-        <div class="rasm-joy" data-rasm="kitoblar/vaqtning-qisqacha-tarixi"><b>Rasm</b>rasmlar/kitoblar/vaqtning-qisqacha-tarixi.jpg</div>
-        <div class="kitob-ichi">
-          <h3>Vaqtning qisqacha tarixi</h3>
-          <div class="muallif">Stiven Xoking</div>
-          <div class="kitob-past"><span class="narx">80 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Vaqtning qisqacha tarixi">Savatga</button></div>
-        </div>
-      </article>
-    </div>
+    <div class="kitoblar" id="kitoblar"></div>
     <p class="bosh-natija">Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</p>
   </div>
 </section>
@@ -535,6 +485,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
         <a href="#bosh">Bosh sahifa</a>
         <a href="#katalog">Katalog</a>
         <a href="#haqimizda">Biz haqimizda</a>
+        <a href="admin.html">Boshqaruv</a>
       </div>
     </div>
     <div class="footer-past">© 2026 Sahifa · Saytni yasaganlar: Islombek, Xushnutbek, Muhammadamin</div>
@@ -542,8 +493,175 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
 </footer>
 
 <script>
-// Sahifa — umumiy skript: savat, mobil menyu, katalog filtri
+/* Sahifa — standart kitoblar ro'yxati va umumiy yordamchilar.
+   Yangi kitob qo'shish yoki tahrirlash uchun admin.html sahifasidan foydalaning. */
 (function () {
+  'use strict';
+
+  const KALIT = 'sahifa-kitoblar';
+  const TURLAR = ['jpg', 'jpeg', 'png', 'webp'];
+  const JANRLAR = { badiiy: 'Badiiy', bolalar: 'Bolalar', biznes: 'Biznes', ilmiy: 'Ilmiy' };
+
+  const STANDART = [
+    { id: 'otkan-kunlar', nom: 'O‘tkan kunlar', muallif: 'Abdulla Qodiriy', narx: 65000, janr: 'badiiy', rasm: 'kitoblar/otkan-kunlar', tavsif: '' },
+    { id: 'kecha-va-kunduz', nom: 'Kecha va kunduz', muallif: 'Cho‘lpon', narx: 55000, janr: 'badiiy', rasm: 'kitoblar/kecha-va-kunduz', tavsif: '' },
+    { id: 'shum-bola', nom: 'Shum bola', muallif: 'G‘afur G‘ulom', narx: 45000, janr: 'bolalar', rasm: 'kitoblar/shum-bola', tavsif: '' },
+    { id: 'sariq-devni-minib', nom: 'Sariq devni minib', muallif: 'Xudoyberdi To‘xtaboyev', narx: 50000, janr: 'bolalar', rasm: 'kitoblar/sariq-devni-minib', tavsif: '' },
+    { id: 'kichkina-shahzoda', nom: 'Kichkina shahzoda', muallif: 'Antuan de Sent-Ekzyuperi', narx: 40000, janr: 'bolalar', rasm: 'kitoblar/kichkina-shahzoda', tavsif: '' },
+    { id: 'boy-ota-kambagal-ota', nom: 'Boy ota, kambag‘al ota', muallif: 'Robert Kiyosaki', narx: 70000, janr: 'biznes', rasm: 'kitoblar/boy-ota-kambagal-ota', tavsif: '' },
+    { id: 'mehrobdan-chayon', nom: 'Mehrobdan chayon', muallif: 'Abdulla Qodiriy', narx: 60000, janr: 'badiiy', rasm: 'kitoblar/mehrobdan-chayon', tavsif: '' },
+    { id: 'ufq', nom: 'Ufq', muallif: 'Said Ahmad', narx: 58000, janr: 'badiiy', rasm: 'kitoblar/ufq', tavsif: '' },
+    { id: 'dunyoning-ishlari', nom: 'Dunyoning ishlari', muallif: 'O‘tkir Hoshimov', narx: 42000, janr: 'badiiy', rasm: 'kitoblar/dunyoning-ishlari', tavsif: '' },
+    { id: 'bolalik', nom: 'Bolalik', muallif: 'Oybek', narx: 40000, janr: 'bolalar', rasm: 'kitoblar/bolalik', tavsif: '' },
+    { id: 'alkimyogar', nom: 'Alkimyogar', muallif: 'Paulo Koelo', narx: 52000, janr: 'badiiy', rasm: 'kitoblar/alkimyogar', tavsif: '' },
+    { id: 'sapiens', nom: 'Sapiens', muallif: 'Yuval Noy Harari', narx: 89000, janr: 'ilmiy', rasm: 'kitoblar/sapiens', tavsif: '' },
+    { id: 'atom-odatlar', nom: 'Atom odatlar', muallif: 'Jeyms Klir', narx: 75000, janr: 'ilmiy', rasm: 'kitoblar/atom-odatlar', tavsif: '' },
+    { id: 'vaqtning-qisqacha-tarixi', nom: 'Vaqtning qisqacha tarixi', muallif: 'Stiven Xoking', narx: 80000, janr: 'ilmiy', rasm: 'kitoblar/vaqtning-qisqacha-tarixi', tavsif: '' }
+  ];
+
+  function nusxa(qiymat) {
+    return JSON.parse(JSON.stringify(qiymat));
+  }
+
+  function narx(n) {
+    return String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  // Rasmni joyga qo'yish: to'liq URL, data-URL yoki rasmlar/ ichidagi yo'l
+  function rasmQoy(joy, rasm) {
+    if (!joy) return;
+    joy.style.backgroundImage = '';
+    joy.classList.remove('bor');
+    if (!rasm) return;
+
+    if (/^(https?:\/\/|data:)/i.test(rasm)) {
+      joy.style.backgroundImage = 'url("' + String(rasm).replace(/["\\\n\r]/g, '') + '")';
+      joy.classList.add('bor');
+      return;
+    }
+
+    const asos = 'rasmlar/' + String(rasm).replace(/^rasmlar\//, '').replace(/\.(jpe?g|png|webp)$/i, '');
+    let i = 0;
+    const sina = () => {
+      if (i >= TURLAR.length) return;
+      const yol = asos + '.' + TURLAR[i++];
+      const img = new Image();
+      img.onload = () => {
+        joy.style.backgroundImage = 'url("' + yol + '")';
+        joy.classList.add('bor');
+      };
+      img.onerror = sina;
+      img.src = yol;
+    };
+    sina();
+  }
+
+  // Bitta kitob kartochkasi
+  function karta(k) {
+    const a = document.createElement('article');
+    a.className = 'kitob';
+    if (k.janr) a.dataset.janr = k.janr;
+    if (k.id) a.dataset.id = k.id;
+    if (k.tavsif) a.title = k.tavsif;
+
+    const rasm = document.createElement('div');
+    rasm.className = 'rasm-joy';
+    const belgi = document.createElement('b');
+    belgi.textContent = 'Rasm';
+    rasm.appendChild(belgi);
+    rasmQoy(rasm, k.rasm);
+    a.appendChild(rasm);
+
+    const ichi = document.createElement('div');
+    ichi.className = 'kitob-ichi';
+
+    const nom = document.createElement('h3');
+    nom.textContent = k.nom || 'Nomsiz kitob';
+    ichi.appendChild(nom);
+
+    const muallif = document.createElement('div');
+    muallif.className = 'muallif';
+    muallif.textContent = k.muallif || '';
+    ichi.appendChild(muallif);
+
+    const past = document.createElement('div');
+    past.className = 'kitob-past';
+
+    const narxEl = document.createElement('span');
+    narxEl.className = 'narx';
+    narxEl.textContent = narx(k.narx) + ' so‘m';
+    past.appendChild(narxEl);
+
+    const tugma = document.createElement('button');
+    tugma.type = 'button';
+    tugma.className = 'tugma tugma-ikkinchi tugma-kichik';
+    tugma.textContent = 'Savatga';
+    tugma.dataset.savatga = k.nom || '';
+    past.appendChild(tugma);
+
+    ichi.appendChild(past);
+    a.appendChild(ichi);
+    return a;
+  }
+
+  function brauzerdagi() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KALIT) || 'null');
+      return Array.isArray(data) ? data : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Manba tartibi: brauzer -> kitoblar.json (GitHub) -> standart ro'yxat
+  async function olish() {
+    const lokal = brauzerdagi();
+    if (lokal) return { manba: 'brauzer', kitoblar: lokal };
+
+    try {
+      const javob = await fetch('kitoblar.json', { cache: 'no-store' });
+      if (javob.ok) {
+        const data = await javob.json();
+        if (Array.isArray(data)) return { manba: 'github', kitoblar: data };
+      }
+    } catch (e) {
+      /* file:// yoki fayl hali yo'q — standart ro'yxat ishlatiladi */
+    }
+
+    return { manba: 'standart', kitoblar: nusxa(STANDART) };
+  }
+
+  function saqlash(royxat) {
+    localStorage.setItem(KALIT, JSON.stringify(royxat));
+  }
+
+  function tozalash() {
+    localStorage.removeItem(KALIT);
+  }
+
+  function yangiId() {
+    return 'k-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+  }
+
+  window.KITOBLAR = STANDART;
+  window.Sahifa = {
+    KALIT: KALIT,
+    JANRLAR: JANRLAR,
+    standart: function () { return nusxa(STANDART); },
+    olish: olish,
+    saqlash: saqlash,
+    tozalash: tozalash,
+    narx: narx,
+    rasmQoy: rasmQoy,
+    karta: karta,
+    yangiId: yangiId
+  };
+})();
+
+// Sahifa — umumiy skript: savat, mobil menyu, katalog, rasmlar
+(async function () {
+  'use strict';
+  const S = window.Sahifa;
   const KALIT = 'sahifa-savat';
   const savat = () => JSON.parse(localStorage.getItem(KALIT) || '[]');
 
@@ -564,6 +682,24 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
     clearTimeout(el._t);
     el._t = setTimeout(() => el.classList.remove('korin'), 2200);
   }
+
+  // Kitoblarni ma'lumotlardan chiqarish (katalog va bosh sahifa)
+  async function kitoblarniChiqar() {
+    if (!S) return;
+    const katalog = document.getElementById('kitoblar');
+    const yangi = document.getElementById('yangi-kitoblar');
+    if (!katalog && !yangi) return;
+
+    const natija = await S.olish();
+    const chiz = (joy, royxat) => {
+      joy.textContent = '';
+      royxat.forEach(k => joy.appendChild(S.karta(k)));
+    };
+    if (katalog) chiz(katalog, natija.kitoblar);
+    if (yangi) chiz(yangi, natija.kitoblar.slice(0, 4));
+  }
+
+  await kitoblarniChiqar();
 
   // "Savatga" tugmalari
   document.addEventListener('click', e => {
@@ -607,7 +743,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
         k.style.display = mos ? '' : 'none';
         if (mos) kor++;
       });
-      bosh.style.display = kor ? 'none' : 'block';
+      if (bosh) bosh.style.display = kor ? 'none' : 'block';
     };
     qidiruv.addEventListener('input', filtrla);
     document.querySelectorAll('.chip').forEach(c =>
@@ -628,20 +764,12 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
     xabar('Rahmat! Xabaringiz qabul qilindi.');
   });
 
-  // Rasmlar: rasmlar/ papkasiga shu nomdagi rasm qo'yilsa, avtomatik chiqadi
-  const TURLAR = ['jpg', 'jpeg', 'png', 'webp'];
-  document.querySelectorAll('.rasm-joy[data-rasm]').forEach(joy => {
-    let i = 0;
-    const sina = () => {
-      if (i >= TURLAR.length) return;
-      const yol = 'rasmlar/' + joy.dataset.rasm + '.' + TURLAR[i++];
-      const img = new Image();
-      img.onload = () => { joy.style.backgroundImage = 'url("' + yol + '")'; joy.classList.add('bor'); };
-      img.onerror = sina;
-      img.src = yol;
-    };
-    sina();
-  });
+  // Rasmlar: rasmlar/ papkasidagi birinchi topilgan format avtomatik chiqadi
+  if (S) {
+    document.querySelectorAll('.rasm-joy[data-rasm]').forEach(joy =>
+      S.rasmQoy(joy, joy.dataset.rasm)
+    );
+  }
 
   savatniYangila();
 })();

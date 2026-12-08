@@ -1,5 +1,7 @@
-// Sahifa — umumiy skript: savat, mobil menyu, katalog filtri
-(function () {
+// Sahifa — umumiy skript: savat, mobil menyu, katalog, rasmlar
+(async function () {
+  'use strict';
+  const S = window.Sahifa;
   const KALIT = 'sahifa-savat';
   const savat = () => JSON.parse(localStorage.getItem(KALIT) || '[]');
 
@@ -20,6 +22,24 @@
     clearTimeout(el._t);
     el._t = setTimeout(() => el.classList.remove('korin'), 2200);
   }
+
+  // Kitoblarni ma'lumotlardan chiqarish (katalog va bosh sahifa)
+  async function kitoblarniChiqar() {
+    if (!S) return;
+    const katalog = document.getElementById('kitoblar');
+    const yangi = document.getElementById('yangi-kitoblar');
+    if (!katalog && !yangi) return;
+
+    const natija = await S.olish();
+    const chiz = (joy, royxat) => {
+      joy.textContent = '';
+      royxat.forEach(k => joy.appendChild(S.karta(k)));
+    };
+    if (katalog) chiz(katalog, natija.kitoblar);
+    if (yangi) chiz(yangi, natija.kitoblar.slice(0, 4));
+  }
+
+  await kitoblarniChiqar();
 
   // "Savatga" tugmalari
   document.addEventListener('click', e => {
@@ -63,7 +83,7 @@
         k.style.display = mos ? '' : 'none';
         if (mos) kor++;
       });
-      bosh.style.display = kor ? 'none' : 'block';
+      if (bosh) bosh.style.display = kor ? 'none' : 'block';
     };
     qidiruv.addEventListener('input', filtrla);
     document.querySelectorAll('.chip').forEach(c =>
@@ -84,20 +104,12 @@
     xabar('Rahmat! Xabaringiz qabul qilindi.');
   });
 
-  // Rasmlar: rasmlar/ papkasiga shu nomdagi rasm qo'yilsa, avtomatik chiqadi
-  const TURLAR = ['jpg', 'jpeg', 'png', 'webp'];
-  document.querySelectorAll('.rasm-joy[data-rasm]').forEach(joy => {
-    let i = 0;
-    const sina = () => {
-      if (i >= TURLAR.length) return;
-      const yol = 'rasmlar/' + joy.dataset.rasm + '.' + TURLAR[i++];
-      const img = new Image();
-      img.onload = () => { joy.style.backgroundImage = 'url("' + yol + '")'; joy.classList.add('bor'); };
-      img.onerror = sina;
-      img.src = yol;
-    };
-    sina();
-  });
+  // Rasmlar: rasmlar/ papkasidagi birinchi topilgan format avtomatik chiqadi
+  if (S) {
+    document.querySelectorAll('.rasm-joy[data-rasm]').forEach(joy =>
+      S.rasmQoy(joy, joy.dataset.rasm)
+    );
+  }
 
   savatniYangila();
 })();

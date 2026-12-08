@@ -1,5 +1,7 @@
 # Saytga rasm qo'yish
 
+> Eng oson yo'l: `admin.html` → kitobni tahrirlash → **Rasm yuklash**. Rasm avtomatik siqiladi va nomi o'zi beriladi. Quyidagi qo'llanma qo'lda joylashtirish uchun.
+
 Rasmni shu `rasmlar` papkasiga **aynan quyidagi nom bilan** tashlang — sayt uni o'zi topib chiqaradi.
 Format: `.jpg`, `.jpeg`, `.png` yoki `.webp`. Rasm bo'lmasa, o'rnida "RASM" degan bo'sh joy qoladi.
 
@@ -21,6 +23,8 @@ Format: `.jpg`, `.jpeg`, `.png` yoki `.webp`. Rasm bo'lmasa, o'rnida "RASM" dega
 | Kecha va kunduz | `rasmlar/kitoblar/kecha-va-kunduz.jpg` |
 | Shum bola | `rasmlar/kitoblar/shum-bola.jpg` |
 | Sariq devni minib | `rasmlar/kitoblar/sariq-devni-minib.jpg` |
+| Kichkina shahzoda | `rasmlar/kitoblar/kichkina-shahzoda.jpg` |
+| Boy ota, kambag'al ota | `rasmlar/kitoblar/boy-ota-kambagal-ota.jpg` |
 | Mehrobdan chayon | `rasmlar/kitoblar/mehrobdan-chayon.jpg` |
 | Ufq | `rasmlar/kitoblar/ufq.jpg` |
 | Dunyoning ishlari | `rasmlar/kitoblar/dunyoning-ishlari.jpg` |
