@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahifa — kitob do‘koni</title>
+  <style>
+/* Sahifa — umumiy uslub */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --asosiy: #2F6B4F;
+  --asosiy-toq: #25563F;
+  --toq: #1E2A23;
+  --och: #F5EFE2;
+  --matn: #1E2A23;
+  --kulrang: #66706A;
+  --chegara: #E3DCCC;
+  --oq: #FFFFFF;
+  --radius: 12px;
+  --kenglik: 1120px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--matn);
+  background: var(--oq);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.konteyner { max-width: var(--kenglik); margin: 0 auto; padding: 0 24px; }
+
+h1 { font-size: 54px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.izoh { color: var(--kulrang); font-size: 16px; }
+
+/* ---------- Tugmalar ---------- */
+.tugma {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 8px;
+  font: 600 15px/1 'Inter', sans-serif;
+  border: 1.5px solid var(--asosiy);
+  cursor: pointer; transition: background .2s, color .2s, transform .1s;
+}
+.tugma:active { transform: translateY(1px); }
+.tugma-asosiy { background: var(--asosiy); color: var(--oq); }
+.tugma-asosiy:hover { background: var(--asosiy-toq); border-color: var(--asosiy-toq); }
+.tugma-ikkinchi { background: var(--oq); color: var(--asosiy); }
+.tugma-ikkinchi:hover { background: var(--och); }
+.tugma-kichik { padding: 9px 16px; font-size: 14px; }
+.tugma-oq { background: var(--oq); color: var(--asosiy); border-color: var(--oq); }
+.tugma-oq:hover { background: var(--och); }
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--oq); border-bottom: 1px solid var(--chegara);
+}
+.header .konteyner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.logo-belgi { width: 28px; height: 28px; border-radius: 50%; background: var(--asosiy); }
+.nav { display: flex; align-items: center; gap: 32px; }
+.nav a { font-size: 15px; color: var(--kulrang); font-weight: 500; }
+.nav a:hover, .nav a.faol { color: var(--asosiy); }
+.nav a.faol { font-weight: 600; }
+.menyu-tugma { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--toq); }
+
+/* ---------- Rasm joyi ---------- */
+.rasm-joy {
+  background: var(--och);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--kulrang); font-size: 13px; text-align: center; letter-spacing: .02em;
+}
+.rasm-joy b { font-weight: 600; text-transform: uppercase; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--och); padding: 72px 0; }
+.hero .konteyner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.belgi-matn { font-size: 13px; font-weight: 600; color: var(--asosiy); margin-bottom: 16px; }
+.hero p.lead { color: var(--kulrang); margin: 20px 0 32px; max-width: 460px; }
+.tugmalar { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .rasm-joy {
+  background: var(--oq); border: 2px dashed var(--chegara); border-radius: 16px; aspect-ratio: 5/4;
+}
+
+/* ---------- Bo'limlar ---------- */
+.bolim { padding: 80px 0; }
+.bolim-sarlavha { margin-bottom: 32px; }
+.bolim-sarlavha p { margin-top: 8px; }
+
+/* ---------- Kitob kartochkasi ---------- */
+.kitoblar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.kitob {
+  border: 1px solid var(--chegara); border-radius: var(--radius); overflow: hidden;
+  background: var(--oq); display: flex; flex-direction: column;
+  transition: box-shadow .2s, transform .2s;
+}
+.kitob:hover { box-shadow: 0 12px 28px rgba(30,42,35,.08); transform: translateY(-3px); }
+.kitob .rasm-joy { aspect-ratio: 3/4; }
+.kitob-ichi { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.kitob-ichi h3 { font-size: 17px; }
+.kitob-ichi .muallif { font-size: 14px; color: var(--kulrang); margin-top: 2px; }
+.kitob-past { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 18px; gap: 8px; }
+.narx { color: var(--asosiy); font-weight: 700; font-size: 16px; white-space: nowrap; }
+
+/* ---------- Chegirma banner ---------- */
+.banner {
+  background: var(--asosiy); color: var(--oq); border-radius: 16px;
+  padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.banner h2 { font-size: 28px; }
+.banner p { opacity: .85; font-size: 16px; margin-top: 6px; }
+
+/* ---------- Afzallik kartochkalari ---------- */
+.afzalliklar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.afzallik { border: 1px solid var(--chegara); border-radius: var(--radius); padding: 28px; background: var(--oq); }
+.raqam {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 8px;
+  background: #E6EFE9; color: var(--asosiy); font-weight: 600; font-size: 14px; margin-bottom: 18px;
+}
+.afzallik p { margin-top: 8px; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--toq); color: #E8EDE9; padding: 64px 0 32px; }
+.footer-panjara { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 40px; }
+.footer h4 { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--oq); }
+.footer p, .footer a { font-size: 14px; color: #B8C2BC; line-height: 2; }
+.footer a { display: block; }
+.footer a:hover { color: var(--oq); }
+.footer-logo { font-size: 20px; font-weight: 700; color: var(--oq); margin-bottom: 8px; }
+.footer-past { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #8A958F; }
+
+/* ---------- Sahifa sarlavhasi (ichki sahifalar) ---------- */
+.sahifa-bosh { background: var(--och); padding: 64px 0; }
+.sahifa-bosh p { color: var(--kulrang); margin-top: 12px; max-width: 560px; }
+
+/* ---------- Katalog filtrlari ---------- */
+.filtr { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 32px; }
+.filtr input {
+  flex: 1; min-width: 220px; padding: 12px 16px; border: 1.5px solid var(--chegara);
+  border-radius: 8px; font: 15px 'Inter', sans-serif; color: var(--matn);
+}
+.filtr input:focus { outline: none; border-color: var(--asosiy); }
+.chip {
+  padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--chegara);
+  background: var(--oq); font: 500 14px 'Inter', sans-serif; color: var(--kulrang); cursor: pointer;
+}
+.chip.faol, .chip:hover { border-color: var(--asosiy); color: var(--asosiy); }
+.chip.faol { background: #E6EFE9; }
+.bosh-natija { text-align: center; color: var(--kulrang); padding: 48px 0; display: none; }
+
+/* ---------- Biz haqimizda ---------- */
+.ikki-ustun { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.ikki-ustun .rasm-joy { border-radius: 16px; aspect-ratio: 4/3; }
+.ikki-ustun p { color: var(--kulrang); margin-top: 16px; }
+.statistika { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.statistika div { padding: 28px; border: 1px solid var(--chegara); border-radius: var(--radius); }
+.statistika b { display: block; font-size: 36px; color: var(--asosiy); }
+.forma { display: grid; gap: 14px; }
+.forma input, .forma textarea {
+  padding: 12px 16px; border: 1.5px solid var(--chegara); border-radius: 8px;
+  font: 15px 'Inter', sans-serif; color: var(--matn); resize: vertical;
+}
+.forma input:focus, .forma textarea:focus { outline: none; border-color: var(--asosiy); }
+
+/* ---------- Savat xabari ---------- */
+.xabar {
+  position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px);
+  background: var(--toq); color: var(--oq); padding: 14px 22px; border-radius: 10px;
+  font-size: 15px; transition: transform .3s; z-index: 50;
+}
+.xabar.korin { transform: translate(-50%, 0); }
+
+/* ---------- Moslashuvchan ---------- */
+@media (max-width: 960px) {
+  .kitoblar { grid-template-columns: repeat(2, 1fr); }
+  .hero .konteyner, .ikki-ustun { grid-template-columns: 1fr; }
+  h1 { font-size: 42px; }
+  .statistika { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 28px; }
+  .bolim { padding: 56px 0; }
+  .menyu-tugma { display: block; }
+  .nav {
+    display: none; position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--oq); border-bottom: 1px solid var(--chegara); padding: 8px 24px 20px;
+  }
+  .nav.ochiq { display: flex; }
+  .nav a { padding: 12px 0; }
+  .afzalliklar, .footer-panjara { grid-template-columns: 1fr; }
+  .banner { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+}
+@media (max-width: 460px) {
+  .kitoblar { grid-template-columns: 1fr; }
+}
+
+/* ---------- Haqiqiy rasm qo'yilganda ---------- */
+.rasm-joy.bor { background-size: cover; background-position: center; border-style: solid; color: transparent; }
+.rasm-joy.bor > * { display: none; }
+.rasm-joy.bor { font-size: 0; }
+.jamoa .afzallik { text-align: center; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 16px; font-size: 11px; }
+
+.sahifa{display:none}.sahifa.korin{display:block}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="konteyner">
+    <a href="#bosh" class="logo"><span class="logo-belgi"></span>Sahifa</a>
+    <button class="menyu-tugma" aria-label="Menyu">☰</button>
+    <nav class="nav">
+      <a href="#bosh" class="faol">Bosh sahifa</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#haqimizda">Biz haqimizda</a>
+      <button class="tugma tugma-asosiy tugma-kichik savat-tugma"><span>Savat (<span class="savat-son">0</span>)</span></button>
+    </nav>
+  </div>
+</header>
+<main class="sahifa" id="bosh">
+
+<section class="hero">
+  <div class="konteyner">
+    <div>
+      <div class="belgi-matn">Kitob do‘koni va o‘qish klubi</div>
+      <h1>Har bir kitob — yangi dunyo</h1>
+      <p class="lead">Badiiy, bolalar va ilmiy kitoblar. Shahar bo‘ylab yetkazib berish — 1 kunda.</p>
+      <div class="tugmalar">
+        <a href="#katalog" class="tugma tugma-asosiy">Katalogni ko‘rish</a>
+        <a href="#yangi" class="tugma tugma-ikkinchi">Haftalik tanlov</a>
+      </div>
+    </div>
+    <div class="rasm-joy" data-rasm="bosh-rasm"><b>Rasm</b>rasmlar/bosh-rasm.jpg</div>
+  </div>
+</section>
+
+<section class="bolim" id="yangi">
+  <div class="konteyner">
+    <div class="bolim-sarlavha">
+      <h2>Yangi kitoblar</h2>
+      <p class="izoh">Shu hafta do‘konimizga kelganlar.</p>
+    </div>
+    <div class="kitoblar">
+      <article class="kitob">
+        <div class="rasm-joy" data-rasm="kitoblar/otkan-kunlar"><b>Rasm</b>rasmlar/kitoblar/otkan-kunlar.jpg</div>
+        <div class="kitob-ichi">
+          <h3>O‘tkan kunlar</h3>
+          <div class="muallif">Abdulla Qodiriy</div>
+          <div class="kitob-past"><span class="narx">65 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="O‘tkan kunlar">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob">
+        <div class="rasm-joy" data-rasm="kitoblar/kecha-va-kunduz"><b>Rasm</b>rasmlar/kitoblar/kecha-va-kunduz.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Kecha va kunduz</h3>
+          <div class="muallif">Cho‘lpon</div>
+          <div class="kitob-past"><span class="narx">55 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Kecha va kunduz">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob">
+        <div class="rasm-joy" data-rasm="kitoblar/shum-bola"><b>Rasm</b>rasmlar/kitoblar/shum-bola.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Shum bola</h3>
+          <div class="muallif">G‘afur G‘ulom</div>
+          <div class="kitob-past"><span class="narx">45 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Shum bola">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob">
+        <div class="rasm-joy" data-rasm="kitoblar/sariq-devni-minib"><b>Rasm</b>rasmlar/kitoblar/sariq-devni-minib.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Sariq devni minib</h3>
+          <div class="muallif">Xudoyberdi To‘xtaboyev</div>
+          <div class="kitob-past"><span class="narx">50 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Sariq devni minib">Savatga</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="konteyner">
+  <div class="banner">
+    <div>
+      <h2>Haftalik chegirma: 20%</h2>
+      <p>Har dushanba yangi to‘plam tanlanadi. Bu hafta — bolalar kitoblari.</p>
+    </div>
+    <a href="#katalog" class="tugma tugma-oq">Chegirmadagilar</a>
+  </div>
+</section>
+
+<section class="bolim">
+  <div class="konteyner">
+    <div class="bolim-sarlavha"><h2>Nega Sahifa?</h2></div>
+    <div class="afzalliklar">
+      <div class="afzallik">
+        <span class="raqam">01</span>
+        <h3>5 000+ kitob</h3>
+        <p class="izoh">O‘zbek, rus va ingliz tillarida.</p>
+      </div>
+      <div class="afzallik">
+        <span class="raqam">02</span>
+        <h3>Tez yetkazish</h3>
+        <p class="izoh">Farg‘ona bo‘ylab 1 kunda. 300 000 so‘mdan yuqori xaridga bepul.</p>
+      </div>
+      <div class="afzallik">
+        <span class="raqam">03</span>
+        <h3>O‘qish klubi</h3>
+        <p class="izoh">Har shanba kitob muhokamasi, kirish bepul.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<main class="sahifa" id="katalog">
+
+<section class="sahifa-bosh">
+  <div class="konteyner">
+    <h1>Katalog</h1>
+    <p>Badiiy, bolalar va ilmiy kitoblar. Kerakli kitobni nomi yoki muallifi bo‘yicha toping.</p>
+  </div>
+</section>
+
+<section class="bolim">
+  <div class="konteyner">
+    <div class="filtr">
+      <input id="qidiruv" type="search" placeholder="Kitob yoki muallif nomi…">
+      <button class="chip faol" data-janr="hammasi">Hammasi</button>
+      <button class="chip" data-janr="badiiy">Badiiy</button>
+      <button class="chip" data-janr="bolalar">Bolalar</button>
+      <button class="chip" data-janr="ilmiy">Ilmiy</button>
+    </div>
+    <div class="kitoblar">
+      <article class="kitob" data-janr="badiiy">
+        <div class="rasm-joy" data-rasm="kitoblar/otkan-kunlar"><b>Rasm</b>rasmlar/kitoblar/otkan-kunlar.jpg</div>
+        <div class="kitob-ichi">
+          <h3>O‘tkan kunlar</h3>
+          <div class="muallif">Abdulla Qodiriy</div>
+          <div class="kitob-past"><span class="narx">65 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="O‘tkan kunlar">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="badiiy">
+        <div class="rasm-joy" data-rasm="kitoblar/kecha-va-kunduz"><b>Rasm</b>rasmlar/kitoblar/kecha-va-kunduz.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Kecha va kunduz</h3>
+          <div class="muallif">Cho‘lpon</div>
+          <div class="kitob-past"><span class="narx">55 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Kecha va kunduz">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="bolalar">
+        <div class="rasm-joy" data-rasm="kitoblar/shum-bola"><b>Rasm</b>rasmlar/kitoblar/shum-bola.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Shum bola</h3>
+          <div class="muallif">G‘afur G‘ulom</div>
+          <div class="kitob-past"><span class="narx">45 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Shum bola">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="bolalar">
+        <div class="rasm-joy" data-rasm="kitoblar/sariq-devni-minib"><b>Rasm</b>rasmlar/kitoblar/sariq-devni-minib.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Sariq devni minib</h3>
+          <div class="muallif">Xudoyberdi To‘xtaboyev</div>
+          <div class="kitob-past"><span class="narx">50 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Sariq devni minib">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="badiiy">
+        <div class="rasm-joy" data-rasm="kitoblar/mehrobdan-chayon"><b>Rasm</b>rasmlar/kitoblar/mehrobdan-chayon.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Mehrobdan chayon</h3>
+          <div class="muallif">Abdulla Qodiriy</div>
+          <div class="kitob-past"><span class="narx">60 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Mehrobdan chayon">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="badiiy">
+        <div class="rasm-joy" data-rasm="kitoblar/ufq"><b>Rasm</b>rasmlar/kitoblar/ufq.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Ufq</h3>
+          <div class="muallif">Said Ahmad</div>
+          <div class="kitob-past"><span class="narx">58 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Ufq">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="badiiy">
+        <div class="rasm-joy" data-rasm="kitoblar/dunyoning-ishlari"><b>Rasm</b>rasmlar/kitoblar/dunyoning-ishlari.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Dunyoning ishlari</h3>
+          <div class="muallif">O‘tkir Hoshimov</div>
+          <div class="kitob-past"><span class="narx">42 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Dunyoning ishlari">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="bolalar">
+        <div class="rasm-joy" data-rasm="kitoblar/bolalik"><b>Rasm</b>rasmlar/kitoblar/bolalik.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Bolalik</h3>
+          <div class="muallif">Oybek</div>
+          <div class="kitob-past"><span class="narx">40 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Bolalik">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="badiiy">
+        <div class="rasm-joy" data-rasm="kitoblar/alkimyogar"><b>Rasm</b>rasmlar/kitoblar/alkimyogar.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Alkimyogar</h3>
+          <div class="muallif">Paulo Koelo</div>
+          <div class="kitob-past"><span class="narx">52 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Alkimyogar">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="ilmiy">
+        <div class="rasm-joy" data-rasm="kitoblar/sapiens"><b>Rasm</b>rasmlar/kitoblar/sapiens.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Sapiens</h3>
+          <div class="muallif">Yuval Noy Harari</div>
+          <div class="kitob-past"><span class="narx">89 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Sapiens">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="ilmiy">
+        <div class="rasm-joy" data-rasm="kitoblar/atom-odatlar"><b>Rasm</b>rasmlar/kitoblar/atom-odatlar.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Atom odatlar</h3>
+          <div class="muallif">Jeyms Klir</div>
+          <div class="kitob-past"><span class="narx">75 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Atom odatlar">Savatga</button></div>
+        </div>
+      </article>
+      <article class="kitob" data-janr="ilmiy">
+        <div class="rasm-joy" data-rasm="kitoblar/vaqtning-qisqacha-tarixi"><b>Rasm</b>rasmlar/kitoblar/vaqtning-qisqacha-tarixi.jpg</div>
+        <div class="kitob-ichi">
+          <h3>Vaqtning qisqacha tarixi</h3>
+          <div class="muallif">Stiven Xoking</div>
+          <div class="kitob-past"><span class="narx">80 000 so‘m</span><button class="tugma tugma-ikkinchi tugma-kichik" data-savatga="Vaqtning qisqacha tarixi">Savatga</button></div>
+        </div>
+      </article>
+    </div>
+    <p class="bosh-natija">Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</p>
+  </div>
+</section>
+
+</main>
+
+<main class="sahifa" id="haqimizda">
+
+<section class="sahifa-bosh">
+  <div class="konteyner">
+    <h1>Biz haqimizda</h1>
+    <p>Sahifa — Farg‘onadagi kichik kitob do‘koni va o‘qish klubi. Biz kitobni yaxshi ko‘radigan odamlarni bir joyga yig‘amiz.</p>
+  </div>
+</section>
+
+<section class="bolim">
+  <div class="konteyner ikki-ustun">
+    <div class="rasm-joy" data-rasm="dokon-ichi"><b>Rasm</b>rasmlar/dokon-ichi.jpg</div>
+    <div>
+      <h2>Bizning hikoya</h2>
+      <p>Do‘kon 2019-yilda bitta javon bilan boshlangan. Bugun bizda 5 000 dan ortiq kitob, har hafta yangi to‘plamlar va shanba kunlari o‘tadigan o‘qish klubi bor.</p>
+      <p>Maqsadimiz oddiy: yaxshi kitobni topishni oson va yoqimli qilish.</p>
+    </div>
+  </div>
+</section>
+
+<section class="konteyner">
+  <div class="statistika">
+    <div><b>5 000+</b><span class="izoh">kitob</span></div>
+    <div><b>12 000</b><span class="izoh">mamnun o‘quvchi</span></div>
+    <div><b>1 kun</b><span class="izoh">yetkazib berish</span></div>
+    <div><b>250+</b><span class="izoh">klub uchrashuvi</span></div>
+  </div>
+</section>
+
+<section class="bolim">
+  <div class="konteyner">
+    <div class="bolim-sarlavha">
+      <h2>Bizning jamoa</h2>
+      <p class="izoh">Bu saytni uch kishi birga yasadi.</p>
+    </div>
+    <div class="afzalliklar jamoa">
+      <div class="afzallik">
+        <div class="rasm-joy avatar" data-rasm="jamoa/islombek"><b>Rasm</b></div>
+        <h3>Islombek</h3>
+        <p class="izoh">Jamoa a’zosi</p>
+      </div>
+      <div class="afzallik">
+        <div class="rasm-joy avatar" data-rasm="jamoa/xushnutbek"><b>Rasm</b></div>
+        <h3>Xushnutbek</h3>
+        <p class="izoh">Jamoa a’zosi</p>
+      </div>
+      <div class="afzallik">
+        <div class="rasm-joy avatar" data-rasm="jamoa/muhammadamin"><b>Rasm</b></div>
+        <h3>Muhammadamin</h3>
+        <p class="izoh">Jamoa a’zosi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolim">
+  <div class="konteyner ikki-ustun">
+    <div>
+      <h2>Biz bilan bog‘laning</h2>
+      <p>Savol, taklif yoki kitob buyurtmasi bo‘lsa — yozing, tez orada javob beramiz.</p>
+      <p>Farg‘ona sh., Mustaqillik ko‘chasi, 5<br>+998 90 000 00 00<br>Har kuni 09:00–21:00</p>
+    </div>
+    <form class="forma">
+      <input required placeholder="Ismingiz">
+      <input required type="tel" placeholder="Telefon raqamingiz">
+      <textarea rows="4" placeholder="Xabaringiz"></textarea>
+      <button class="tugma tugma-asosiy" type="submit">Yuborish</button>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="konteyner">
+    <div class="footer-panjara">
+      <div>
+        <div class="footer-logo">Sahifa</div>
+        <p>Kitob do‘koni va o‘qish klubi · Farg‘ona</p>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <p>Farg‘ona sh., Mustaqillik ko‘chasi, 5<br>+998 90 000 00 00<br>Har kuni 09:00–21:00</p>
+      </div>
+      <div>
+        <h4>Sahifalar</h4>
+        <a href="#bosh">Bosh sahifa</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#haqimizda">Biz haqimizda</a>
+      </div>
+    </div>
+    <div class="footer-past">© 2026 Sahifa · Saytni yasaganlar: Islombek, Xushnutbek, Muhammadamin</div>
+  </div>
+</footer>
+
+<script>
+// Sahifa — umumiy skript: savat, mobil menyu, katalog filtri
+(function () {
+  const KALIT = 'sahifa-savat';
+  const savat = () => JSON.parse(localStorage.getItem(KALIT) || '[]');
+
+  function savatniYangila() {
+    const son = savat().length;
+    document.querySelectorAll('.savat-son').forEach(el => (el.textContent = son));
+  }
+
+  function xabar(matn) {
+    let el = document.querySelector('.xabar');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'xabar';
+      document.body.appendChild(el);
+    }
+    el.textContent = matn;
+    el.classList.add('korin');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('korin'), 2200);
+  }
+
+  // "Savatga" tugmalari
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-savatga]');
+    if (!t) return;
+    const s = savat();
+    s.push(t.dataset.savatga);
+    localStorage.setItem(KALIT, JSON.stringify(s));
+    savatniYangila();
+    xabar('«' + t.dataset.savatga + '» savatga qo‘shildi');
+  });
+
+  // Savat tugmasi
+  document.querySelectorAll('.savat-tugma').forEach(b =>
+    b.addEventListener('click', () => {
+      const s = savat();
+      if (!s.length) return xabar('Savat hozircha bo‘sh');
+      if (confirm('Savatda: ' + s.join(', ') + '\n\nSavatni tozalaysizmi?')) {
+        localStorage.removeItem(KALIT);
+        savatniYangila();
+      }
+    })
+  );
+
+  // Mobil menyu
+  const menyu = document.querySelector('.menyu-tugma');
+  if (menyu) menyu.addEventListener('click', () => document.querySelector('.nav').classList.toggle('ochiq'));
+
+  // Katalog filtri
+  const qidiruv = document.getElementById('qidiruv');
+  if (qidiruv) {
+    let janr = 'hammasi';
+    const kartalar = [...document.querySelectorAll('.kitoblar .kitob')];
+    const bosh = document.querySelector('.bosh-natija');
+    const filtrla = () => {
+      const q = qidiruv.value.trim().toLowerCase();
+      let kor = 0;
+      kartalar.forEach(k => {
+        const mos = (janr === 'hammasi' || k.dataset.janr === janr) &&
+          k.textContent.toLowerCase().includes(q);
+        k.style.display = mos ? '' : 'none';
+        if (mos) kor++;
+      });
+      bosh.style.display = kor ? 'none' : 'block';
+    };
+    qidiruv.addEventListener('input', filtrla);
+    document.querySelectorAll('.chip').forEach(c =>
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(x => x.classList.remove('faol'));
+        c.classList.add('faol');
+        janr = c.dataset.janr;
+        filtrla();
+      })
+    );
+  }
+
+  // Aloqa formasi
+  const forma = document.querySelector('.forma');
+  if (forma) forma.addEventListener('submit', e => {
+    e.preventDefault();
+    forma.reset();
+    xabar('Rahmat! Xabaringiz qabul qilindi.');
+  });
+
+  // Rasmlar: rasmlar/ papkasiga shu nomdagi rasm qo'yilsa, avtomatik chiqadi
+  const TURLAR = ['jpg', 'jpeg', 'png', 'webp'];
+  document.querySelectorAll('.rasm-joy[data-rasm]').forEach(joy => {
+    let i = 0;
+    const sina = () => {
+      if (i >= TURLAR.length) return;
+      const yol = 'rasmlar/' + joy.dataset.rasm + '.' + TURLAR[i++];
+      const img = new Image();
+      img.onload = () => { joy.style.backgroundImage = 'url("' + yol + '")'; joy.classList.add('bor'); };
+      img.onerror = sina;
+      img.src = yol;
+    };
+    sina();
+  });
+
+  savatniYangila();
+})();
+
+// Bitta fayl ichida sahifalarni almashtirish
+(function(){
+  const ids=['bosh','katalog','haqimizda'];
+  function ko(){
+    const h=location.hash.slice(1);
+    const id=ids.includes(h)?h:(document.getElementById(h)?.closest('.sahifa')?.id||'bosh');
+    document.querySelectorAll('.sahifa').forEach(s=>s.classList.toggle('korin',s.id===id));
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('faol',a.getAttribute('href')==='#'+id));
+    document.querySelector('.nav')?.classList.remove('ochiq');
+    if(ids.includes(h)) scrollTo(0,0);
+  }
+  addEventListener('hashchange',ko); ko();
+})();
+</script>
+</body>
+</html>
